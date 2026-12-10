@@ -27,5 +27,9 @@ for program in $autostart; do
 	pidof -sx "$program" || "$program" &
 done >/dev/null 2>&1
 
+# Bloqueo tras 10 min de inactividad y antes de suspender/hibernar.
+xset s 600 600
+pidof -sx xss-lock >/dev/null || xss-lock --transfer-sleep-lock -- betterlockscreen -l dim >/dev/null 2>&1 &
+
 # Ensure that xrdb has finished running before moving on to start the WM/DE.
 [ -n "$xrdbpid" ] && wait "$xrdbpid"
