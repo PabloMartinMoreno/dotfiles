@@ -36,6 +36,9 @@ bindkey -s '^f' '^ucd "$(dirname "$(fzf)")"\n'
 
 bindkey '^[[P' delete-char
 
+# alt+enter: salto de línea sin ejecutar. self-insert-unmeta convierte ^M en ^J.
+bindkey -M viins '^[^M' self-insert-unmeta
+
 # Edit line in vim with ctrl-e:
 autoload edit-command-line; zle -N edit-command-line
 bindkey '^e' edit-command-line
